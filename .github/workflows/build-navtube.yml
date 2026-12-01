@@ -2,6 +2,8 @@ name: Build Navtube APK
 
 on:
   push:
+    branches:
+      - navtube-custom
   workflow_dispatch:
 
 permissions:
@@ -29,7 +31,7 @@ jobs:
       - name: Build release APK
         run: ./gradlew assembleRelease --stacktrace
 
-      - name: Sign and package Navtube-v1.apk
+      - name: Sign and package Navtube.apk
         run: |
           set -euo pipefail
           UNSIGNED_APK=$(find app/build/outputs/apk/release -maxdepth 1 -name "*.apk" | head -n 1)
@@ -58,9 +60,9 @@ jobs:
             -dname "CN=Navtube, OU=Mobile, O=Navtube, L=Unknown, S=Unknown, C=US"
 
           if "$BUILD_TOOLS_DIR/zipalign" -c -v 4 "$UNSIGNED_APK" >/dev/null 2>&1; then
-            cp "$UNSIGNED_APK" Navtube-v1-aligned.apk
+            cp "$UNSIGNED_APK" Navtube-aligned.apk
           else
-            "$BUILD_TOOLS_DIR/zipalign" -p -f 4 "$UNSIGNED_APK" Navtube-v1-aligned.apk
+            "$BUILD_TOOLS_DIR/zipalign" -p -f 4 "$UNSIGNED_APK" Navtube-aligned.apk
           fi
 
           "$BUILD_TOOLS_DIR/apksigner" sign \
@@ -68,30 +70,33 @@ jobs:
             --ks-key-alias navtube \
             --ks-pass pass:navtube123 \
             --key-pass pass:navtube123 \
-            --out Navtube-v1.apk \
-            Navtube-v1-aligned.apk
+            --out Navtube.apk \
+            Navtube-aligned.apk
 
-          "$BUILD_TOOLS_DIR/apksigner" verify --verbose Navtube-v1.apk
-          ls -lh Navtube-v1.apk
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose Navtube.apk
+          ls -lh Navtube.apk
 
-      - name: Upload Navtube-v1.apk artifact
+      - name: Upload Navtube.apk artifact
         uses: actions/upload-artifact@v7
         with:
-          name: Navtube-v1
-          path: Navtube-v1.apk
+          name: Navtube
+          path: Navtube.apk
           if-no-files-found: error
 
-      - name: Publish Navtube-v1.apk to GitHub Releases
+      - name: Publish Navtube.apk to GitHub Releases
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v1"
+          set -euo pipefail
+          TAG="latest"
           if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release upload "$TAG" Navtube-v1.apk --repo "${{ github.repository }}" --clobber
+            gh api -X PATCH "repos/${{ github.repository }}/git/refs/tags/$TAG" -f sha="${{ github.sha }}" -F force=true >/dev/null 2>&1 || true
+            gh release upload "$TAG" Navtube.apk --repo "${{ github.repository }}" --clobber
           else
-            gh release create "$TAG" Navtube-v1.apk \
+            gh release create "$TAG" Navtube.apk \
               --repo "${{ github.repository }}" \
               --target "${{ github.sha }}" \
-              --title "Navtube v1" \
+              --title "Navtube Latest" \
+              --latest \
               --notes "Automated signed Release APK of Navtube (com.navtube.app) with OLED Black & Electric Cyan theme."
           fi

@@ -1,0 +1,77 @@
+name: Sync Upstream NewPipe
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout navtube-custom with full history
+        uses: actions/checkout@v6
+        with:
+          ref: navtube-custom
+          fetch-depth: 0
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fetch upstream TeamNewPipe/NewPipe (dev)
+        run: |
+          git remote add upstream https://github.com/TeamNewPipe/NewPipe.git || git remote set-url upstream https://github.com/TeamNewPipe/NewPipe.git
+          git fetch upstream dev
+
+      - name: Keep fork dev branch synced with upstream
+        run: |
+          git push origin refs/remotes/upstream/dev:refs/heads/dev || true
+
+      - name: Merge upstream dev into navtube-custom preserving Navtube edits
+        id: merge
+        run: |
+          set -euo pipefail
+          NEW_COMMITS=$(git rev-list --count HEAD..upstream/dev)
+          echo "Upstream commits ahead of navtube-custom: $NEW_COMMITS"
+
+          if [ "$NEW_COMMITS" -eq 0 ]; then
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            echo "navtube-custom is already up to date with TeamNewPipe/NewPipe (dev)."
+            exit 0
+          fi
+
+          BEFORE_SHA=$(git rev-parse HEAD)
+          if ! git merge -X ours --no-edit -m "chore: merge upstream TeamNewPipe/NewPipe (dev) into navtube-custom" upstream/dev; then
+            echo "Resolving modify/delete conflicts in favor of navtube-custom..."
+            CONFLICT_FILES=$(git diff --name-only --diff-filter=U)
+            for f in $CONFLICT_FILES; do
+              if ! git cat-file -e "$BEFORE_SHA:$f" 2>/dev/null; then
+                git rm -f -- "$f"
+              else
+                git checkout --ours -- "$f"
+                git add -- "$f"
+              fi
+            done
+            git commit --no-edit
+          fi
+
+          git push origin HEAD:refs/heads/navtube-custom
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger Build Navtube APK workflow
+        if: steps.merge.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run build-navtube.yml --repo "${{ github.repository }}" --ref navtube-custom
