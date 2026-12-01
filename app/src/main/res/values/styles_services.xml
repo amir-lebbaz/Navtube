@@ -6,11 +6,15 @@
     </style>
 
     <style name="DarkTheme.YouTube" parent="DarkTheme" tools:keep="@style/DarkTheme_YouTube">
-        <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
+        <item name="colorPrimary">@color/oled_surface_color</item>
+        <item name="colorPrimaryDark">@color/oled_background_color</item>
+        <item name="colorAccent">@color/oled_accent_cyan</item>
     </style>
 
     <style name="BlackTheme.YouTube" parent="BlackTheme" tools:keep="@style/BlackTheme_YouTube">
-        <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
+        <item name="colorPrimary">@color/oled_surface_color</item>
+        <item name="colorPrimaryDark">@color/oled_background_color</item>
+        <item name="colorAccent">@color/oled_accent_cyan</item>
     </style>
 
     <!-- SoundCloud -->

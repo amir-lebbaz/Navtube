@@ -100,7 +100,10 @@ private val darkScheme = darkColorScheme(
     surfaceContainerHighest = surfaceContainerHighestDark
 )
 
-private val blackScheme = darkScheme.copy(surface = Color.Black)
+private val blackScheme = darkScheme.copy(
+    background = Color(0xFF050507),
+    surface = Color(0xFF101218)
+)
 
 /**
  * Gets current color scheme chosen by the user

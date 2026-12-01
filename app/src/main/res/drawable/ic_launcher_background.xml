@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Deep OLED obsidian base -->
+    <path
+        android:fillColor="#090A0F"
+        android:pathData="M0,0 L108,0 L108,108 L0,108 Z" />
+    <!-- Subtle architectural geometric facet -->
+    <path
+        android:fillColor="#0F131F"
+        android:pathData="M0,0 L108,0 L108,38 L0,64 Z" />
+    <!-- Subtle cyan horizon hairline -->
+    <path
+        android:fillColor="#1A00E5FF"
+        android:pathData="M0,64 L108,38 L108,39.2 L0,65.2 Z" />
+</vector>

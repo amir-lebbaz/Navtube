@@ -13,6 +13,7 @@
         android:src="@drawable/ic_close"
         android:contentDescription="@string/close"
         app:backgroundTint="@color/light_youtube_primary_color"
+        app:tint="@color/white"
         app:borderWidth="0dp"
         app:fabSize="normal" />
 </FrameLayout>

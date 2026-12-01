@@ -25,14 +25,16 @@
     </style>
 
     <style name="FilePickerThemeDark" parent="NNF_BaseTheme">
-        <item name="colorPrimary">@color/dark_youtube_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
+        <item name="colorPrimary">@color/oled_surface_color</item>
+        <item name="colorPrimaryDark">@color/oled_background_color</item>
         <item name="colorAccent">@color/dark_settings_accent_color</item>
 
-        <item name="actionColor">@color/white</item>
+        <item name="actionColor">@color/oled_text_primary</item>
         <item name="nnf_toolbarTheme">@style/ToolbarTheme</item>
 
         <item name="android:windowBackground">@color/dark_background_color</item>
+        <item name="android:textColorPrimary">@color/oled_text_primary</item>
+        <item name="android:textColorSecondary">@color/oled_text_secondary</item>
         <item name="nnf_separator_color">@color/black_separator_color</item>
 
         <item name="alertDialogTheme">@style/FilePickerAlertDialogThemeDark</item>
@@ -45,9 +47,12 @@
     </style>
 
     <style name="FilePickerAlertDialogThemeDark" parent="Theme.AppCompat.DayNight.Dialog.Alert">
-        <item name="colorPrimary">@color/dark_youtube_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
+        <item name="colorPrimary">@color/oled_surface_color</item>
+        <item name="colorPrimaryDark">@color/oled_background_color</item>
         <item name="colorAccent">@color/dark_settings_accent_color</item>
+        <item name="android:windowBackground">@color/oled_surface_color</item>
+        <item name="android:textColorPrimary">@color/oled_text_primary</item>
+        <item name="android:textColorSecondary">@color/oled_text_secondary</item>
     </style>
 
     <style name="PlayQueueItemTextTheme">
@@ -64,6 +69,11 @@
 
     <style name="FloatingActionButtonTheme" parent="Widget.Design.FloatingActionButton">
         <item name="tint">?attr/actionColor</item>
+    </style>
+
+    <style name="FloatingActionButtonThemeDark" parent="Widget.Design.FloatingActionButton">
+        <item name="backgroundTint">@color/oled_accent_cyan</item>
+        <item name="tint">@color/oled_background_color</item>
     </style>
 
     <style name="DarkPopupMenu" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />

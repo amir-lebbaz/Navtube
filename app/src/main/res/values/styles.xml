@@ -9,7 +9,8 @@
         <item name="android:windowBackground">@drawable/splash_background</item>
     </style>
     <style name="Base.OpeningTheme" parent="Base.V21.OpeningTheme">
-        <item name="android:navigationBarColor">@color/light_youtube_primary_color</item>
+        <item name="android:statusBarColor">@color/oled_background_color</item>
+        <item name="android:navigationBarColor">@color/oled_background_color</item>
     </style>
     <style name="OpeningTheme" parent="Base.OpeningTheme" />
 
@@ -42,17 +43,34 @@
         <item name="card_item_contrast_color">@color/light_card_item_contrast_color</item>
         <item name="border_color">@color/light_border_color</item>
         <item name="dashed_border">@drawable/dashed_border_light</item>
+        <item name="tab_indicator_color">@color/white</item>
     </style>
     <style name="Base.LightTheme" parent="Base.V21.LightTheme" />
     <style name="LightTheme" parent="Base.LightTheme"/>
 
     <!-- Dark Theme -->
     <style name="Base.V21.DarkTheme" parent="Base">
-        <item name="colorPrimary">@color/dark_youtube_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
-        <item name="colorAccent">@color/dark_youtube_accent_color</item>
+        <item name="colorPrimary">@color/oled_surface_color</item>
+        <item name="colorPrimaryDark">@color/oled_background_color</item>
+        <item name="colorAccent">@color/oled_accent_cyan</item>
+        <item name="colorControlActivated">@color/oled_accent_cyan</item>
+        <item name="actionColor">@color/oled_text_primary</item>
+        <item name="colorSurface">@color/oled_surface_color</item>
         <item name="android:windowBackground">@color/dark_background_color</item>
         <item name="windowBackground">@color/dark_background_color</item>
+        <item name="android:colorBackground">@color/dark_background_color</item>
+        <item name="android:colorBackgroundFloating">@color/oled_surface_color</item>
+        <item name="android:popupBackground">@color/oled_surface_color</item>
+        <item name="android:panelBackground">@color/oled_surface_color</item>
+        <item name="android:textColorPrimary">@color/oled_text_primary</item>
+        <item name="android:textColorSecondary">@color/oled_text_secondary</item>
+        <item name="android:textColorTertiary">@color/oled_text_secondary</item>
+        <item name="android:textColorHint">@color/oled_text_secondary</item>
+        <item name="android:statusBarColor">@color/oled_background_color</item>
+        <item name="android:navigationBarColor">@color/oled_background_color</item>
+        <item name="alertDialogTheme">@style/DarkDialogTheme</item>
+        <item name="floatingActionButtonStyle">@style/FloatingActionButtonThemeDark</item>
+        <item name="tab_indicator_color">@color/oled_accent_cyan</item>
 
         <item name="separator_color">@color/dark_separator_color</item>
         <item name="contrast_background_color">@color/dark_contrast_background_color</item>
@@ -70,10 +88,24 @@
     <style name="Base.DarkTheme" parent="Base.V21.DarkTheme" />
     <style name="DarkTheme" parent="Base.DarkTheme"/>
 
-    <!-- Black Theme -->
+    <!-- Black Theme (OLED True Black Default) -->
     <style name="Base.V21.BlackTheme" parent="DarkTheme">
+        <item name="colorPrimary">@color/oled_surface_color</item>
+        <item name="colorPrimaryDark">@color/oled_background_color</item>
+        <item name="colorAccent">@color/oled_accent_cyan</item>
+        <item name="colorControlActivated">@color/oled_accent_cyan</item>
+        <item name="colorSurface">@color/black_card_item_background_color</item>
         <item name="android:windowBackground">@color/black_background_color</item>
         <item name="windowBackground">@color/black_background_color</item>
+        <item name="android:colorBackground">@color/black_background_color</item>
+        <item name="android:colorBackgroundFloating">@color/black_card_item_background_color</item>
+        <item name="android:popupBackground">@color/black_card_item_background_color</item>
+        <item name="android:panelBackground">@color/black_card_item_background_color</item>
+        <item name="android:textColorPrimary">@color/oled_text_primary</item>
+        <item name="android:textColorSecondary">@color/oled_text_secondary</item>
+        <item name="android:textColorTertiary">@color/oled_text_secondary</item>
+        <item name="android:textColorHint">@color/oled_text_secondary</item>
+        <item name="tab_indicator_color">@color/oled_accent_cyan</item>
 
         <item name="separator_color">@color/black_separator_color</item>
         <item name="contrast_background_color">@color/black_contrast_background_color</item>
@@ -96,11 +128,16 @@
     </style>
 
     <style name="DarkDialogTheme" parent="Theme.AppCompat.DayNight.Dialog">
-        <item name="colorPrimary">@color/dark_youtube_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
-        <item name="colorAccent">@color/dark_youtube_accent_color</item>
+        <item name="colorPrimary">@color/oled_surface_color</item>
+        <item name="colorPrimaryDark">@color/oled_background_color</item>
+        <item name="colorAccent">@color/oled_accent_cyan</item>
+        <item name="colorSurface">@color/dark_dialog_background_color</item>
         <item name="android:windowBackground">@color/dark_dialog_background_color</item>
         <item name="windowBackground">@color/dark_dialog_background_color</item>
+        <item name="android:colorBackgroundFloating">@color/dark_dialog_background_color</item>
+        <item name="android:textColorPrimary">@color/oled_text_primary</item>
+        <item name="android:textColorSecondary">@color/oled_text_secondary</item>
+        <item name="textColorAlertDialogListItem">@color/oled_text_primary</item>
     </style>
 
     <style name="LightDialogMinWidthTheme" parent="Theme.AppCompat.DayNight.Dialog.MinWidth">
@@ -112,11 +149,16 @@
     </style>
 
     <style name="DarkDialogMinWidthTheme" parent="Theme.AppCompat.DayNight.Dialog.MinWidth">
-        <item name="colorPrimary">@color/dark_youtube_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
-        <item name="colorAccent">@color/dark_youtube_accent_color</item>
+        <item name="colorPrimary">@color/oled_surface_color</item>
+        <item name="colorPrimaryDark">@color/oled_background_color</item>
+        <item name="colorAccent">@color/oled_accent_cyan</item>
+        <item name="colorSurface">@color/dark_dialog_background_color</item>
         <item name="android:windowBackground">@color/dark_dialog_background_color</item>
         <item name="windowBackground">@color/dark_dialog_background_color</item>
+        <item name="android:colorBackgroundFloating">@color/dark_dialog_background_color</item>
+        <item name="android:textColorPrimary">@color/oled_text_primary</item>
+        <item name="android:textColorSecondary">@color/oled_text_secondary</item>
+        <item name="textColorAlertDialogListItem">@color/oled_text_primary</item>
     </style>
 
     <!-- Settings -->
@@ -126,10 +168,16 @@
 
     <style name="DarkSettingsTheme" parent="DarkTheme">
         <item name="colorAccent">@color/dark_settings_accent_color</item>
+        <item name="colorControlActivated">@color/dark_settings_accent_color</item>
     </style>
 
     <style name="BlackSettingsTheme" parent="BlackTheme">
         <item name="colorAccent">@color/black_settings_accent_color</item>
+        <item name="colorControlActivated">@color/black_settings_accent_color</item>
+        <item name="android:windowBackground">@color/black_background_color</item>
+        <item name="windowBackground">@color/black_background_color</item>
+        <item name="android:textColorPrimary">@color/oled_text_primary</item>
+        <item name="android:textColorSecondary">@color/oled_text_secondary</item>
     </style>
 
     <!-- Router Activity -->

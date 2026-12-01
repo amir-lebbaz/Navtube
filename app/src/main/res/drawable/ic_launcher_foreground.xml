@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Neon cyan soft glow halo behind play prism -->
+    <path
+        android:fillColor="#3300E5FF"
+        android:pathData="M44.5,24.8 L64.5,31.2 L44.5,37.6 L48.5,31.2 Z" />
+    <!-- Sharp electric cyan play-prism above Nav -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M46,26.5 L62,31.2 L46,35.9 L49.6,31.2 Z" />
+
+    <!-- Geometric sharp 'N' -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,61 L26,39 L30.2,39 L38,53.2 L38,39 L42,39 L42,61 L37.8,61 L30,46.8 L30,61 Z" />
+
+    <!-- Geometric sharp 'a' (clockwise outer, counter-clockwise inner hole) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,44.5 L59.5,44.5 L61.5,46.5 L61.5,61 L48,61 L45.5,58.5 L45.5,52.8 L48,50.5 L57.7,50.5 L57.7,48 L46.8,48 L46.8,45.7 Z M49.8,53.8 L49.3,54.3 L49.3,57.2 L49.8,57.7 L57.2,57.7 L57.7,57.2 L57.7,53.8 Z" />
+
+    <!-- Geometric sharp 'v' -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64.5,44.5 L68.7,44.5 L73.25,55.8 L77.8,44.5 L82,44.5 L75.2,61 L71.3,61 Z" />
+
+    <!-- Neon cyan glow underline -->
+    <path
+        android:fillColor="#3300E5FF"
+        android:pathData="M29,65.2 L81,65.2 L78.6,70 L26.6,70 Z" />
+    <!-- Electric cyan chamfered energy slash -->
+    <path
+        android:fillColor="#00E5FF"
+        android:pathData="M30,66 L80,66 L78,69.2 L28,69.2 Z" />
+</vector>

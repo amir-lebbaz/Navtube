@@ -1,0 +1,97 @@
+name: Build Navtube APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-navtube-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Build release APK
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Sign and package Navtube-v1.apk
+        run: |
+          set -euo pipefail
+          UNSIGNED_APK=$(find app/build/outputs/apk/release -maxdepth 1 -name "*.apk" | head -n 1)
+          if [ -z "$UNSIGNED_APK" ]; then
+            echo "Error: No release APK found in app/build/outputs/apk/release"
+            ls -la app/build/outputs/apk/release || true
+            exit 1
+          fi
+          echo "Found release APK: $UNSIGNED_APK"
+
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          BUILD_TOOLS_DIR=$(ls -d "$SDK_ROOT"/build-tools/* 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -z "$BUILD_TOOLS_DIR" ] || [ ! -x "$BUILD_TOOLS_DIR/apksigner" ]; then
+            echo "Installing Android build-tools via sdkmanager..."
+            yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" >/dev/null
+            BUILD_TOOLS_DIR="$SDK_ROOT/build-tools/35.0.0"
+          fi
+          echo "Using build-tools: $BUILD_TOOLS_DIR"
+
+          keytool -genkeypair -v \
+            -keystore navtube-temp.jks \
+            -storetype PKCS12 \
+            -alias navtube \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass navtube123 -keypass navtube123 \
+            -dname "CN=Navtube, OU=Mobile, O=Navtube, L=Unknown, S=Unknown, C=US"
+
+          if "$BUILD_TOOLS_DIR/zipalign" -c -v 4 "$UNSIGNED_APK" >/dev/null 2>&1; then
+            cp "$UNSIGNED_APK" Navtube-v1-aligned.apk
+          else
+            "$BUILD_TOOLS_DIR/zipalign" -p -f 4 "$UNSIGNED_APK" Navtube-v1-aligned.apk
+          fi
+
+          "$BUILD_TOOLS_DIR/apksigner" sign \
+            --ks navtube-temp.jks \
+            --ks-key-alias navtube \
+            --ks-pass pass:navtube123 \
+            --key-pass pass:navtube123 \
+            --out Navtube-v1.apk \
+            Navtube-v1-aligned.apk
+
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose Navtube-v1.apk
+          ls -lh Navtube-v1.apk
+
+      - name: Upload Navtube-v1.apk artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: Navtube-v1
+          path: Navtube-v1.apk
+          if-no-files-found: error
+
+      - name: Publish Navtube-v1.apk to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" Navtube-v1.apk --repo "${{ github.repository }}" --clobber
+          else
+            gh release create "$TAG" Navtube-v1.apk \
+              --repo "${{ github.repository }}" \
+              --target "${{ github.sha }}" \
+              --title "Navtube v1" \
+              --notes "Automated signed Release APK of Navtube (com.navtube.app) with OLED Black & Electric Cyan theme."
+          fi

@@ -16,12 +16,13 @@
     <!-- Dark Theme -->
     <style name="Base.V27.DarkTheme" parent="Base.V21.DarkTheme">
         <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:navigationBarColor">@color/oled_background_color</item>
     </style>
     <style name="Base.DarkTheme" parent="Base.V27.DarkTheme" />
 
     <!-- Black Theme -->
     <style name="Base.V27.BlackTheme" parent="Base.V21.BlackTheme">
-        <!-- BlackTheme inherits DarkTheme, so no need to specify windowLightNavigationBar here -->
+        <item name="android:navigationBarColor">@color/oled_background_color</item>
     </style>
     <style name="Base.BlackTheme" parent="Base.V27.BlackTheme" />
 
